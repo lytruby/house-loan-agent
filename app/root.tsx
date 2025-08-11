@@ -9,6 +9,7 @@ import {
 
 import type { Route } from "./+types/root";
 import "./app.css";
+import CozeChat from "./components/CozeChat";
 
 export const links: Route.LinksFunction = () => [
   { rel: "preconnect", href: "https://fonts.googleapis.com" },
@@ -24,6 +25,8 @@ export const links: Route.LinksFunction = () => [
 ];
 
 export function Layout({ children }: { children: React.ReactNode }) {
+  // const token = process.env.NEXT_PUBLIC_COZE_TOKEN;
+
   return (
     <html lang="en">
       <head>
@@ -34,6 +37,15 @@ export function Layout({ children }: { children: React.ReactNode }) {
       </head>
       <body>
         {children}
+        <CozeChat
+          botId="7526861247565283346"
+          token={
+            "pat_m6lgwqcKYBIxKKZSu2nvcgbYFYTfnqrxnxJ6UkwRJOZVnzSDAglLubNoPhrWFFkf"
+          } // 没 token 也能跑通基础功能，调试期可先去掉
+          iframe={false} // 想嵌入固定容器就 true，并传 targetSelector
+          zIndex={2147483000}
+          autoOpen
+        />
         <ScrollRestoration />
         <Scripts />
       </body>
